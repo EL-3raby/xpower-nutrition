@@ -8,6 +8,11 @@ import { Coupon, Order } from '@/lib/types';
 import Spinner from '@/components/ui/Spinner';
 import { Timestamp } from 'firebase/firestore';
 import Link from 'next/link';
+import {
+  calculateOrderCommission,
+  getOrderNetSales,
+  isValidAffiliateOrder
+} from '@/lib/utils/affiliate';
 
 export default function AdminAffiliatesPage() {
   const [affiliates, setAffiliates] = useState<Coupon[]>([]);
@@ -128,21 +133,17 @@ export default function AdminAffiliatesPage() {
   const processedAffiliates = filteredAffiliates.map(affiliate => {
     const validOrders = orders.filter(o => 
       o.couponCode && o.couponCode.toUpperCase() === affiliate.code.toUpperCase() && 
-      o.status !== 'cancelled' && 
-      o.paymentStatus !== 'rejected'
+      isValidAffiliateOrder(o)
     );
 
     const totalSales = validOrders.reduce((sum, o) => {
-      // Use order.totalPrice as the single source of truth (already has discount applied)
-      return sum + o.totalPrice;
+      // Calculate net product sales after discount and excluding shipping fees
+      return sum + getOrderNetSales(o);
     }, 0);
 
-    let earnedCommission = 0;
-    if (affiliate.commissionType === 'percentage') {
-      earnedCommission = totalSales * ((affiliate.commissionValue || 0) / 100);
-    } else {
-      earnedCommission = validOrders.length * (affiliate.commissionValue || 0);
-    }
+    const earnedCommission = validOrders.reduce((sum, o) => {
+      return sum + calculateOrderCommission(o, affiliate);
+    }, 0);
 
     const paidAmount = affiliate.paidAmount || 0;
     const pendingAmount = Math.max(0, earnedCommission - paidAmount);

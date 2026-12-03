@@ -7,6 +7,11 @@ import { getOrders } from '@/lib/firebase/orders';
 import { Coupon, Order } from '@/lib/types';
 import Spinner from '@/components/ui/Spinner';
 import Link from 'next/link';
+import {
+  calculateOrderCommission,
+  getOrderNetSales,
+  isValidAffiliateOrder
+} from '@/lib/utils/affiliate';
 
 function AffiliateReportContent() {
   const searchParams = useSearchParams();
@@ -68,17 +73,11 @@ function AffiliateReportContent() {
         let validOrdersCount = 0;
 
         affiliateOrders.forEach(order => {
-          // Exclude cancelled orders and rejected vodafone cash payments
-          if (order.status !== 'cancelled' && order.paymentStatus !== 'rejected') {
+          // Exclude cancelled orders and rejected payments
+          if (isValidAffiliateOrder(order)) {
             validOrdersCount++;
-            totalSales += order.totalPrice;
-
-            const commValue = foundAffiliate.commissionValue || 0;
-            if (foundAffiliate.commissionType === 'percentage') {
-              earnedCommission += (order.totalPrice * (commValue / 100));
-            } else {
-              earnedCommission += commValue;
-            }
+            totalSales += getOrderNetSales(order);
+            earnedCommission += calculateOrderCommission(order, foundAffiliate);
           }
         });
 
@@ -269,16 +268,9 @@ function AffiliateReportContent() {
                     default: statusText = order.status; statusColor = 'text-gray-400 bg-gray-500/10 border-gray-500/20';
                   }
 
-                  // Calculate commission for this specific order
-                  let orderCommission = 0;
-                  if (order.status !== 'cancelled') {
-                    const commVal = affiliate.commissionValue || 0;
-                    if (affiliate.commissionType === 'percentage') {
-                      orderCommission = order.totalPrice * (commVal / 100);
-                    } else {
-                      orderCommission = commVal;
-                    }
-                  }
+                  // Calculate commission for this specific order (excluding shipping fees)
+                  const netOrderSales = getOrderNetSales(order);
+                  const orderCommission = calculateOrderCommission(order, affiliate);
 
                   return (
                     <tr key={order.id || Math.random().toString()} className={`hover:bg-white/5 transition-colors ${order.status === 'cancelled' ? 'opacity-50' : ''}`}>
@@ -308,14 +300,21 @@ function AffiliateReportContent() {
                         </ul>
                       </td>
                       <td className="px-6 py-5 text-center">
-                        <div className="font-bold text-white font-mono">{order.totalPrice.toLocaleString()} ج</div>
-                        {(order.discountAmount || 0) > 0 && (
-                          <div className="text-[10px] text-accent-red">بعد الخصم</div>
-                        )}
+                        <div className="font-bold text-white font-mono">{netOrderSales.toLocaleString()} ج</div>
+                        <div className="text-[10px] text-text-muted flex flex-col gap-0.5">
+                          {(order.discountAmount || 0) > 0 && (
+                            <span className="text-accent-red">بعد الخصم</span>
+                          )}
+                          {(order.shippingCost || 0) > 0 && (
+                            <span>بدون الشحن ({order.shippingCost} ج)</span>
+                          )}
+                        </div>
                       </td>
                       <td className="px-6 py-5 text-center">
-                        {order.status === 'cancelled' ? (
-                          <span className="text-text-muted text-xs line-through">ملغي</span>
+                        {!isValidAffiliateOrder(order) ? (
+                          <span className="text-text-muted text-xs line-through">
+                            {order.status === 'cancelled' ? 'ملغي' : 'مرفوض'}
+                          </span>
                         ) : (
                           <span className="font-bold text-accent-red font-mono bg-accent-red/10 px-2 py-1 rounded border border-accent-red/20">
                             +{orderCommission.toLocaleString()} ج
