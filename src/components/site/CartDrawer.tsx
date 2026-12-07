@@ -278,33 +278,44 @@ export default function CartDrawer() {
                 </div>
               )}
 
-              <div className="grid grid-cols-2 gap-3">
-                <Link 
-                  href="/cart"
-                  onClick={handleClose}
-                  className="w-full flex items-center justify-center gap-2 border border-white/20 hover:border-accent-red text-white font-product-title py-3 transition-colors text-sm hover:bg-accent-red/5 rounded-sm"
-                >
-                  <span className="material-symbols-outlined text-lg">shopping_bag</span>
-                  شوف السلة
-                </Link>
-                {cart.some(item => typeof item.stock === 'number' && item.stock <= 0) ? (
-                  <button 
-                    disabled
-                    className="w-full text-center bg-white/10 text-white/40 font-product-title py-3 text-sm flex items-center justify-center gap-2 cursor-not-allowed rounded-sm"
-                  >
-                    أكد الطلب
-                    <span className="material-symbols-outlined text-lg">block</span>
-                  </button>
-                ) : (
+              <div className="space-y-2.5">
+                <div className="grid grid-cols-2 gap-3">
                   <Link 
-                    href="/checkout"
+                    href="/cart"
                     onClick={handleClose}
-                    className="w-full text-center bg-accent-red hover:bg-accent-red/90 text-white font-product-title py-3 btn-diagonal shadow-[0_0_15px_rgba(227,30,36,0.4)] hover:scale-105 transition-all duration-300 text-sm flex items-center justify-center gap-2"
+                    className="w-full flex items-center justify-center gap-2 border border-white/20 hover:border-accent-red text-white font-product-title py-3 transition-colors text-sm hover:bg-accent-red/5 rounded-sm"
                   >
-                    أكد الطلب
-                    <span className="material-symbols-outlined text-lg">arrow_back</span>
+                    <span className="material-symbols-outlined text-lg">shopping_bag</span>
+                    شوف السلة
                   </Link>
-                )}
+                  {cart.some(item => typeof item.stock === 'number' && item.stock <= 0) ? (
+                    <button 
+                      disabled
+                      className="w-full text-center bg-white/10 text-white/40 font-product-title py-3 text-sm flex items-center justify-center gap-2 cursor-not-allowed rounded-sm"
+                    >
+                      أكد الطلب
+                      <span className="material-symbols-outlined text-lg">block</span>
+                    </button>
+                  ) : (
+                    <Link 
+                      href="/checkout"
+                      onClick={handleClose}
+                      className="w-full text-center bg-accent-red hover:bg-accent-red/90 text-white font-product-title py-3 btn-diagonal shadow-[0_0_15px_rgba(227,30,36,0.4)] hover:scale-105 transition-all duration-300 text-sm flex items-center justify-center gap-2"
+                    >
+                      أكد الطلب
+                      <span className="material-symbols-outlined text-lg">arrow_back</span>
+                    </Link>
+                  )}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  className="w-full min-h-[48px] flex items-center justify-center gap-2 text-text-muted hover:text-white hover:bg-white/5 border border-transparent hover:border-white/10 rounded-lg font-product-title text-sm font-bold active:scale-[0.98] transition-all duration-200"
+                >
+                  <span className="material-symbols-outlined text-lg">storefront</span>
+                  متابعة التسوق
+                </button>
               </div>
             </div>
           )}

@@ -17,11 +17,15 @@ export default function Footer() {
   }, []);
 
   const isHomePage = hasMounted && pathname === '/';
-  const [settings, setSettings] = useState<SiteConfig | null>(() => getLocalCachedSiteConfig());
+  const [settings, setSettings] = useState<SiteConfig | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
 
   useEffect(() => {
     async function loadData() {
+      const cached = getLocalCachedSiteConfig();
+      if (cached) {
+        setSettings(cached);
+      }
       try {
         const fetchedConfig = await getSiteConfig();
         setSettings(fetchedConfig);

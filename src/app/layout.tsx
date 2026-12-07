@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from 'next';
+import Script from 'next/script';
 import localFont from 'next/font/local';
 import './globals.css';
 import { CartProvider } from '@/context/CartContext';
@@ -83,7 +84,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(getSiteUrl()),
   applicationName: 'Xpower Nutrition',
   title: {
-    default: 'Xpower Nutrition — مكملات رياضية بجودة تستحق ثقتك',
+    default: 'PREMIUM SPORTS NUTRITION | PURE PERFORMANCE | PRIME QUALITY',
     template: '%s | Xpower Nutrition',
   },
   description: 'مكملات رياضية بجودة موثوقة ومعايير واضحة، مصممة لدعم أدائك ومساعدتك على الوصول لأهدافك التدريبية. Xpower Nutrition — جودة تليق بأدائك، مع إمكانية الدفع عند الاستلام.',
@@ -126,7 +127,7 @@ export const metadata: Metadata = {
     canonical: getSiteUrl(),
   },
   openGraph: {
-    title: 'Xpower Nutrition — مكملات رياضية بجودة تستحق ثقتك',
+    title: 'PREMIUM SPORTS NUTRITION | PURE PERFORMANCE | PRIME QUALITY',
     description: 'مكملات رياضية بجودة موثوقة ومعايير واضحة، مصممة لدعم أدائك ومساعدتك على الوصول لأهدافك التدريبية. Xpower Nutrition — جودة تليق بأدائك، مع إمكانية الدفع عند الاستلام.',
     url: getSiteUrl(),
     siteName: 'Xpower Nutrition',
@@ -136,7 +137,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Xpower Nutrition — مكملات رياضية بجودة تستحق ثقتك',
+    title: 'PREMIUM SPORTS NUTRITION | PURE PERFORMANCE | PRIME QUALITY',
     description: 'مكملات رياضية بجودة موثوقة ومعايير واضحة، مصممة لدعم أدائك ومساعدتك على الوصول لأهدافك التدريبية. Xpower Nutrition — جودة تليق بأدائك، مع إمكانية الدفع عند الاستلام.',
     images: ['/images/logo-custom.png'],
   },
@@ -313,15 +314,30 @@ export default async function RootLayout({
       className={`${cairo.variable} ${tajawal.variable} ${oswald.variable} h-full antialiased`}
     >
       <head>
-        {/* Instant Maintenance Pre-check to prevent FOUC / flash of home page on refresh */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
+        <link 
+          rel="stylesheet" 
+          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" 
+        />
         <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(unifiedSchema) }}
+        />
+      </head>
+      <body suppressHydrationWarning dir="rtl" className="min-h-full flex flex-col bg-bg-primary text-text-primary font-body">
+        {/* Instant Maintenance Pre-check to prevent FOUC / flash of home page on refresh */}
+        <Script
           id="maintenance-precheck"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(){try{var h=window.location.hostname;var p=window.location.pathname;var isLocal=h==='localhost'||h==='127.0.0.1'||h.endsWith('.local');var isAdmin=localStorage.getItem('xpower_is_admin')==='1';if(isAdmin){document.documentElement.classList.remove('is-maintenance');}else if(!isLocal&&!p.startsWith('/sec-89412')&&!p.startsWith('/links')&&localStorage.getItem('xpower_maintenance_active')==='1'){document.documentElement.classList.add('is-maintenance');}}catch(e){}})();`,
           }}
         />
         {/* Google Tag Manager */}
-        <script
+        <Script
+          id="gtm-script"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -331,7 +347,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           }}
         />
         {/* Meta Pixel Code */}
-        <script
+        <Script
+          id="meta-pixel"
+          strategy="afterInteractive"
           dangerouslySetInnerHTML={{
             __html: `!function(f,b,e,v,n,t,s)
 {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -377,18 +395,6 @@ fbq('track', 'PageView');
 })();`,
           }}
         />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link 
-          rel="stylesheet" 
-          href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" 
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(unifiedSchema) }}
-        />
-      </head>
-      <body suppressHydrationWarning dir="rtl" className="min-h-full flex flex-col bg-bg-primary text-text-primary font-body">
         {/* Google Tag Manager (noscript) */}
         <noscript>
           <iframe

@@ -80,7 +80,7 @@ const MARQUEE_THEMES: Record<BarThemeKey, ThemeStyles> = {
 
 export default function DiscountTopBar({ initialConfig }: DiscountTopBarProps) {
   const [hasMounted, setHasMounted] = useState(false);
-  const [config, setConfig] = useState<SiteConfig | null>(() => initialConfig || getLocalCachedSiteConfig());
+  const [config, setConfig] = useState<SiteConfig | null>(initialConfig || null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [isDismissed, setIsDismissed] = useState<boolean>(false);
   const [timeLeft, setTimeLeft] = useState<{
@@ -100,6 +100,10 @@ export default function DiscountTopBar({ initialConfig }: DiscountTopBarProps) {
     let isMounted = true;
 
     if (!initialConfig) {
+      const cached = getLocalCachedSiteConfig();
+      if (cached) {
+        setConfig(cached);
+      }
       getSiteConfig()
         .then((cfg) => {
           if (isMounted) setConfig(cfg);
