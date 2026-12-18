@@ -80,68 +80,77 @@ const oswald = localFont({
   display: 'swap',
 });
 
-export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
-  applicationName: 'Xpower Nutrition',
-  title: {
-    default: 'PREMIUM SPORTS NUTRITION | PURE PERFORMANCE | PRIME QUALITY',
-    template: '%s | Xpower Nutrition',
-  },
-  description: 'مكملات رياضية بجودة موثوقة ومعايير واضحة، مصممة لدعم أدائك ومساعدتك على الوصول لأهدافك التدريبية. Xpower Nutrition — جودة تليق بأدائك، مع إمكانية الدفع عند الاستلام.',
-  keywords: [
-    'xpower',
-    'Xpower',
-    'XPOWER',
-    'x power',
-    'X Power',
-    'X-Power',
-    'xpower nutrition',
-    'Xpower Nutrition',
-    'xpowernutrition',
-    'xpoeer nutraion',
-    'xpower nutraion',
-    'xpower eg',
-    'xpower nutrition egypt',
-    'xpower egypt',
-    'xpowernutrition-eg',
-    'اكس باور',
-    'إكس باور',
-    'أكس باور',
-    'اكس باور نيوترشن',
-    'إكس باور نيوترشن',
-    'شركة اكس باور',
-    'مكملات اكس باور',
-    'براند اكس باور',
-    'مكملات غذائية اكس باور',
-    'مكملات رياضية مصر',
-    'مكملات غذائية اصلية',
-    'شراء مكملات رياضية مصر',
-    'كرياتين',
-    'كرياتين مونوهيدرات',
-    'بروتين',
-    'واي بروتين',
-    'ماس جينر',
-    'مكملات غذائية رياضية',
-  ],
-  alternates: {
-    canonical: getSiteUrl(),
-  },
-  openGraph: {
-    title: 'PREMIUM SPORTS NUTRITION | PURE PERFORMANCE | PRIME QUALITY',
-    description: 'مكملات رياضية بجودة موثوقة ومعايير واضحة، مصممة لدعم أدائك ومساعدتك على الوصول لأهدافك التدريبية. Xpower Nutrition — جودة تليق بأدائك، مع إمكانية الدفع عند الاستلام.',
-    url: getSiteUrl(),
-    siteName: 'Xpower Nutrition',
-    images: ['/images/logo-custom.png'],
-    locale: 'ar_EG',
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'PREMIUM SPORTS NUTRITION | PURE PERFORMANCE | PRIME QUALITY',
-    description: 'مكملات رياضية بجودة موثوقة ومعايير واضحة، مصممة لدعم أدائك ومساعدتك على الوصول لأهدافك التدريبية. Xpower Nutrition — جودة تليق بأدائك، مع إمكانية الدفع عند الاستلام.',
-    images: ['/images/logo-custom.png'],
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteConfig();
+  const seoTitle = settings?.seoMetadata?.title?.trim() || 'PREMIUM SPORTS NUTRITION | PURE PERFORMANCE | PRIME QUALITY';
+  const seoDescription =
+    settings?.seoMetadata?.description?.trim() ||
+    'مكملات رياضية بجودة موثوقة ومعايير واضحة، مصممة لدعم أدائك ومساعدتك على الوصول لأهدافك التدريبية. Xpower Nutrition — جودة تليق بأدائك، مع إمكانية الدفع عند الاستلام.';
+  const seoImage = settings?.seoMetadata?.ogImageUrl?.trim() || '/images/logo-custom.png';
+
+  return {
+    metadataBase: new URL(getSiteUrl()),
+    applicationName: 'Xpower Nutrition',
+    title: {
+      default: seoTitle,
+      template: '%s | Xpower Nutrition',
+    },
+    description: seoDescription,
+    keywords: [
+      'xpower',
+      'Xpower',
+      'XPOWER',
+      'x power',
+      'X Power',
+      'X-Power',
+      'xpower nutrition',
+      'Xpower Nutrition',
+      'xpowernutrition',
+      'xpoeer nutraion',
+      'xpower nutraion',
+      'xpower eg',
+      'xpower nutrition egypt',
+      'xpower egypt',
+      'xpowernutrition-eg',
+      'اكس باور',
+      'إكس باور',
+      'أكس باور',
+      'اكس باور نيوترشن',
+      'إكس باور نيوترشن',
+      'شركة اكس باور',
+      'مكملات اكس باور',
+      'براند اكس باور',
+      'مكملات غذائية اكس باور',
+      'مكملات رياضية مصر',
+      'مكملات غذائية اصلية',
+      'شراء مكملات رياضية مصر',
+      'كرياتين',
+      'كرياتين مونوهيدرات',
+      'بروتين',
+      'واي بروتين',
+      'ماس جينر',
+      'مكملات غذائية رياضية',
+    ],
+    alternates: {
+      canonical: getSiteUrl(),
+    },
+    openGraph: {
+      title: seoTitle,
+      description: seoDescription,
+      url: getSiteUrl(),
+      siteName: 'Xpower Nutrition',
+      images: [seoImage],
+      locale: 'ar_EG',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: seoTitle,
+      description: seoDescription,
+      images: [seoImage],
+    },
+  };
+}
 
 export default async function RootLayout({
   children,

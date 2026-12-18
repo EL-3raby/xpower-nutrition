@@ -7,22 +7,39 @@ import { getSiteUrl, toPlainObject } from '@/lib/utils/seo';
 import { Product } from '@/lib/types';
 import { isOfferExpired } from '@/lib/date-utils';
 
-export const metadata: Metadata = {
-  title: 'Xpower Nutrition — مكملات رياضية بجودة تستحق ثقتك',
-  description: 'الموقع والمتجر الرسمي لبراند Xpower Nutrition في مصر. تسوق مكملات الكرياتين والكارب والبروتين الأصلية 100% بأفضل الأسعار مع الدفع عند الاستلام.',
-  alternates: {
-    canonical: getSiteUrl('/'),
-  },
-  openGraph: {
-    title: 'Xpower Nutrition — مكملات رياضية بجودة تستحق ثقتك',
-    description: 'الموقع والمتجر الرسمي لبراند Xpower Nutrition في مصر. تسوق مكملات الكرياتين والكارب والبروتين الأصلية 100% بأفضل الأسعار مع الدفع عند الاستلام.',
-    url: getSiteUrl('/'),
-    siteName: 'Xpower Nutrition',
-    images: ['/images/logo-custom.png'],
-    locale: 'ar_EG',
-    type: 'website',
-  },
-};
+export async function generateMetadata(): Promise<Metadata> {
+  const settings = await getSiteConfig();
+  const seoTitle = settings?.seoMetadata?.title?.trim() || 'PREMIUM SPORTS NUTRITION | PURE PERFORMANCE | PRIME QUALITY';
+  const seoDescription =
+    settings?.seoMetadata?.description?.trim() ||
+    'الموقع والمتجر الرسمي لبراند Xpower Nutrition في مصر. تسوق مكملات الكرياتين والكارب والبروتين الأصلية 100% بأفضل الأسعار مع الدفع عند الاستلام.';
+  const seoImage = settings?.seoMetadata?.ogImageUrl?.trim() || '/images/logo-custom.png';
+
+  return {
+    title: {
+      absolute: seoTitle,
+    },
+    description: seoDescription,
+    alternates: {
+      canonical: getSiteUrl('/'),
+    },
+    openGraph: {
+      title: seoTitle,
+      description: seoDescription,
+      url: getSiteUrl('/'),
+      siteName: 'Xpower Nutrition',
+      images: [seoImage],
+      locale: 'ar_EG',
+      type: 'website',
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: seoTitle,
+      description: seoDescription,
+      images: [seoImage],
+    },
+  };
+}
 
 export default async function HomePage() {
   const [settings, categories, products] = await Promise.all([

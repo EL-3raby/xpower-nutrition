@@ -276,6 +276,11 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             <span>تظبيط الموقع</span>
           </Link>
 
+          <Link href="/sec-89412/seo" className={navLinkClass('/sec-89412/seo')}>
+            <span className="material-symbols-outlined text-xl">share</span>
+            <span>المشاركة والـ SEO</span>
+          </Link>
+
           <Link href="/sec-89412/shipping" className={navLinkClass('/sec-89412/shipping')}>
             <span className="material-symbols-outlined text-xl">local_shipping</span>
             <span>مصاريف الشحن</span>

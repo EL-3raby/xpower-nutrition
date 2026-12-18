@@ -226,6 +226,13 @@ export const DEFAULT_CONFIG: SiteConfig = {
     value: 0,
     scope: 'all',
     endDate: null
+  },
+  seoMetadata: {
+    title: 'PREMIUM SPORTS NUTRITION | PURE PERFORMANCE | PRIME QUALITY',
+    description: 'الموقع والمتجر الرسمي لبراند Xpower Nutrition في مصر. تسوق مكملات الكرياتين والكارب والبروتين الأصلية 100% بأفضل الأسعار مع الدفع عند الاستلام.',
+    ogImageUrl: '/images/logo-custom.png',
+    productsTitle: 'PREMIUM SPORTS NUTRITION | PURE PERFORMANCE | PRIME QUALITY',
+    productsDescription: 'تصفح المجموعة الكاملة من المكملات الرياضية الأصلية 100% في مصر: كرياتين، بروتين، واي بروتين، وضخامة عضلية بأعلى جودة ونقاء.'
   }
 };
 
@@ -329,6 +336,10 @@ export async function getSiteConfig(options?: CacheOptions): Promise<SiteConfig>
           bulkDiscount: {
             ...DEFAULT_CONFIG.bulkDiscount,
             ...(data.bulkDiscount || {})
+          },
+          seoMetadata: {
+            ...DEFAULT_CONFIG.seoMetadata,
+            ...(data.seoMetadata || {})
           }
         } as SiteConfig;
 
@@ -359,6 +370,7 @@ export async function updateSiteConfig(config: Partial<SiteConfig>) {
     paymentMethodsEnabled: config.paymentMethodsEnabled ? { ...currentCached.paymentMethodsEnabled, ...config.paymentMethodsEnabled } : currentCached.paymentMethodsEnabled,
     maintenanceMode: config.maintenanceMode ? { ...currentCached.maintenanceMode, ...config.maintenanceMode } : currentCached.maintenanceMode,
     bulkDiscount: config.bulkDiscount ? { ...currentCached.bulkDiscount, ...config.bulkDiscount } : currentCached.bulkDiscount,
+    seoMetadata: config.seoMetadata ? { ...currentCached.seoMetadata, ...config.seoMetadata } : currentCached.seoMetadata,
   };
   setLocalCachedSiteConfig(updatedMerged);
 
@@ -401,6 +413,10 @@ export function subscribeToLiveSiteConfig(
             bulkDiscount: {
               ...DEFAULT_CONFIG.bulkDiscount,
               ...(data.bulkDiscount || {})
+            },
+            seoMetadata: {
+              ...DEFAULT_CONFIG.seoMetadata,
+              ...(data.seoMetadata || {})
             }
           } as SiteConfig;
           setLocalCachedSiteConfig(config);

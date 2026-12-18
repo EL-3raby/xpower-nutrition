@@ -218,6 +218,13 @@ export interface SiteConfig {
     message?: string;
     estimatedEndTime?: string;
   };
+  seoMetadata?: {
+    title?: string;
+    description?: string;
+    ogImageUrl?: string;
+    productsTitle?: string;
+    productsDescription?: string;
+  };
   bulkDiscount?: {
     isActive: boolean;
     type: 'percentage' | 'fixed';
